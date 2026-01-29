@@ -1,0 +1,196 @@
+# 👻 GHOST 213 - Google Dork Domain Scraper
+
+
+
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=flat-square&logo=python)
+![Platform](https://img.shields.io/badge/Platform-Kali%2FWindows%2FMac-red?style=flat-square)
+![Stealth](https://img.shields.io/badge/Mode-STEALTH-green?style=flat-square)
+![Author](https://img.shields.io/badge/Coded%20By-Ghost__213-purple?style=flat-square)
+
+---
+
+## ⚠️ LEGAL DISCLAIMER
+
+**FOR EDUCATIONAL AND AUTHORIZED TESTING ONLY**
+
+- ✅ **ALLOWED:** Bug bounty programs, authorized penetration testing, your own infrastructure, educational labs
+- ❌ **PROHIBITED:** Unauthorized scanning, violating ToS, illegal activities, harvesting without consent
+
+**GHOST 213 ASSUMES NO LIABILITY FOR MISUSE.** This tool interacts with Google Search which may violate their Terms of Service if used aggressively. Use at your own risk.
+
+---
+
+## 🎯 FEATURES
+
+- **🔍 Advanced Google Dorking** - Automated domain extraction from Google search results
+- **🛡️ Anti-Detection System** - Stealth mode with human behavior simulation (mouse movements, random delays, fingerprint randomization)
+- **🤖 CAPTCHA Handling** - Auto-detects CAPTCHA, opens Firefox window for manual solving, then resumes automatically
+- **📊 Smart Output** - Saves deduplicated domains with full metadata (session ID, timestamp, dork used)
+- **⚡ Resume Capability** - Remembers progress, continues after CAPTCHA solving
+- **🎭 Real Browser** - Uses actual Firefox instance (not headless) to avoid detection
+- **🚫 No VPN Required Mode** - Built-in delays and stealth for users without proxy (with warnings)
+
+---
+
+## 📥 INSTALLATION
+
+### Kali Linux
+```bash
+# Update system
+sudo apt update && sudo apt upgrade -y
+
+# Install Firefox and WebDriver
+sudo apt install firefox-esr firefox-geckodriver python3-pip -y
+
+# Install Python dependencies
+pip3 install selenium colorama
+
+
+
+🚀 USAGE
+Basic Run
+bash
+
+
+python3 ghost213_dork_scraper.py
+
+Interactive Prompts
+The script will ask for:
+
+    Google Dork - Your search query
+    Page Count - How many pages to scrape (suggest 3-5 without VPN, 10-20 with VPN)
+
+Example Dorks to Use
+
+
+inurl:admin.php
+intitle:"index of" config.json
+site:target.com filetype:pdf
+ext:sql intext:password
+"Laravel" "APP_DEBUG=true"
+intext:"sql syntax near" "mysql"
+
+🛡️ ANTI-DETECTION GUIDE
+WITHOUT VPN/PROXY (High Risk)
+
+    LIMIT: Maximum 3-5 pages per session
+    WAIT: 4+ hours between sessions
+    RISK: IP ban for 2-24 hours
+    SIGNS OF BAN: "Unusual traffic" page, infinite CAPTCHA loops
+
+WITH VPN/PROXY (Recommended)
+
+    LIMIT: 10-20 pages per session
+    ROTATE: Change IP every 5-10 pages
+    TYPE: Use residential proxies (not datacenter)
+
+📁 OUTPUT FORMAT
+Filename: ghost213_{dork}_{session_id}.txt
+Contents:
+Text
+
+
+# Ghost 213 Stealth Scraper Results
+# Session: a1b2c3d4
+# Dork: inurl:admin.php
+# Target Pages: 5
+# Completed Pages: 5
+# Total Domains: 47
+# Timestamp: 2026-01-29 14:30:00
+# Warning: Scraped without VPN/Proxy - HIGH DETECTION RISK
+============================================================
+
+example.com
+target-site.org
+vulnerable-app.net
+...
+
+🐛 TROUBLESHOOTING
+Error: "Firefox WebDriver not found"
+bash
+
+
+# Download manually
+wget https://github.com/mozilla/geckodriver/releases/download/v0.33.0/geckodriver-v0.33.0-linux64.tar.gz
+tar -xzf geckodriver-v0.33.0-linux64.tar.gz
+sudo mv geckodriver /usr/local/bin/
+sudo chmod +x /usr/local/bin/geckodriver
+
+Error: "CAPTCHA loop / IP Banned"
+
+    Your IP is temporarily blocked by Google (2-4 hours)
+    Solution: Use VPN or wait
+    Prevention: Reduce page count, increase delays
+
+Error: "No domains found"
+
+    Check if CAPTCHA appeared in Firefox window
+    Ensure Firefox window is visible (not minimized)
+    Try different dork query
+
+Browser crashes
+bash
+
+
+# Kill stuck processes
+pkill -f firefox
+pkill -f geckodriver
+rm -rf /tmp/rust_mozprofile*
+
+⚙️ TECHNICAL DETAILS
+Stealth Mechanisms
+
+    Random User-Agents: Rotates Firefox versions
+    Viewport Randomization: Random screen sizes (1920x1080, 1366x768, etc.)
+    Mouse Simulation: Random mouse movements and scrolling
+    Timing Obfuscation: Random delays 2-15 seconds between actions
+    Fingerprint Blocking: Removes navigator.webdriver, blocks canvas/WebGL, disables WebRTC
+    Behavioral Mimicry: Scrolls down, sometimes scrolls back up (human reading pattern)
+
+CAPTCHA Detection Methods
+
+    Checks for reCAPTCHA iframes
+    Detects "unusual traffic" text patterns
+    Monitors URL for /sorry/ or captcha parameters
+    Validates page title changes
+
+📋 REQUIREMENTS
+
+    Python 3.8+
+    Mozilla Firefox (installed)
+    geckodriver (installed and in PATH)
+    selenium (pip install selenium)
+    colorama (pip install colorama)
+    4GB RAM minimum
+    Internet connection
+
+🚨 ETHICAL CHECKLIST
+Before using, confirm:
+
+    [ ] You own the target, OR
+    [ ] You have written authorization, OR
+    [ ] Target is in bug bounty scope (check program page)
+    [ ] You understand local laws (CFAA, Computer Misuse Act, etc.)
+    [ ] You accept risk of temporary IP ban
+
+🔥 EXAMPLE WORKFLOW
+bash
+
+
+# 1. Start tool
+python3 ghost213_dork_scraper.py
+
+# 2. Enter dork when prompted
+Dork > inurl:admin.php
+
+# 3. Enter page count (start small)
+Pages > 3
+
+# 4. Wait for Firefox to open
+# 5. If CAPTCHA appears, solve it manually in the browser window
+# 6. Press ENTER in terminal to continue
+# 7. Check output file: ghost213_inurl_admin_php_xxx.txt
+
+👤 AUTHOR
+Ghost 213 | Cybersecurity Researcher & Tool Developer
+Disclaimer: This tool is provided "as-is" for educational purposes. The author assumes no responsibility for misuse or damage caused by this tool. Google scraping may violate Terms of Service.
